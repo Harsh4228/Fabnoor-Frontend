@@ -12,6 +12,7 @@ import { toast } from "react-toastify";
 import { getPackPriceFromVariant } from "../utils/price";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { findVariant } from "../utils/variant";
 
 export const ShopContext = createContext(null);
 
@@ -287,23 +288,6 @@ export const ShopContextProvider = ({ children }) => {
     [globalDiscount],
   );
 
-  const findVariant = (product, color, fabric, code) => {
-    if (!product?.variants?.length) return null;
-
-    if (code) {
-      const matched = product.variants.find((v) => v.code === code);
-      if (matched) return matched;
-    }
-
-    if (color && fabric) {
-      const matched = product.variants.find(
-        (v) => v.color === color && (v.fabric === fabric || v.type === fabric),
-      );
-      if (matched) return matched;
-    }
-
-    return product.variants[0];
-  };
 
   /* ================= CART COUNT ================= */
   const getCartItems = () => {

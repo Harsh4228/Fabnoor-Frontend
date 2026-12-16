@@ -2,6 +2,7 @@ import { useState, useContext } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { ShopContext } from "../context/ShopContext";
+import { optimized } from "../utils/image";
 
 const StarRating = ({ value, onChange }) => (
     <div className="flex gap-1">
@@ -84,7 +85,7 @@ const ReviewModal = ({ item, orderId, onClose, onSuccess }) => {
 
                 {/* Product thumbnail */}
                 <div className="flex items-center gap-3 mb-5 p-3 bg-gray-50 rounded-xl">
-                    <img src={item.image} alt={item.name} className="w-14 h-14 object-cover rounded-lg" />
+                    <img src={optimized(item.image, 150)} loading="lazy" alt={item.name} className="w-14 h-14 object-cover rounded-lg" />
                     <div>
                         <p className="font-medium text-sm">{item.name}</p>
                         <p className="text-xs text-gray-500">

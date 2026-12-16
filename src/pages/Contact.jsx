@@ -4,6 +4,7 @@ import axios from "axios";
 import Title from "../components/Title";
 import Newsletter from "../components/Newsletter";
 import { assets } from "../assets/assets";
+import { optimized } from "../utils/image";
 
 // ============= Contact.jsx =============
 const Contact = () => {
@@ -35,7 +36,7 @@ const Contact = () => {
             ) : (
               <img
                 className="w-full rounded-2xl shadow-2xl hover:scale-105 transition-transform duration-500"
-                src={contactImg || assets.contact_img}
+                src={optimized(contactImg || assets.contact_img, 900)} loading="lazy"
                 alt="Contact Us"
               />
             )}

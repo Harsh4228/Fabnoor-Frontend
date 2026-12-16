@@ -1,4 +1,5 @@
 // App.jsx
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -9,30 +10,34 @@ import { ToastContainer } from "react-toastify";
 
 // Pages
 import Home from "./pages/Home";
-import Collection from "./pages/Collection";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Product from "./pages/Product";
-import Cart from "./pages/Cart";
-import Login from "./pages/Login";
-import PlaceOrder from "./pages/PlaceOrder";
-import Order from "./pages/Order";
-import Verify from "./pages/Verify";
-import Profile from "./pages/Profile";
-import Wishlist from "./pages/Wishlist";
 import CartDrawer from "./components/CartDrawer";
+import PageMeta from "./components/PageMeta";
+
+// Loaded on demand so the first visit only downloads what it shows
+const Collection = lazy(() => import("./pages/Collection"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Product = lazy(() => import("./pages/Product"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Login = lazy(() => import("./pages/Login"));
+const PlaceOrder = lazy(() => import("./pages/PlaceOrder"));
+const Order = lazy(() => import("./pages/Order"));
+const Verify = lazy(() => import("./pages/Verify"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Wishlist = lazy(() => import("./pages/Wishlist"));
+const Delivery = lazy(() => import("./pages/Delivery"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const FAQ = lazy(() => import("./pages/FAQ"));
+const Returns = lazy(() => import("./pages/Returns"));
+const Terms = lazy(() => import("./pages/Terms"));
 
 // 🔥 NEW STATIC PAGES
-import Delivery from "./pages/Delivery";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import FAQ from "./pages/FAQ";
-import Returns from "./pages/Returns";
-import Terms from "./pages/Terms";
 
 const App = () => {
   return (
     <>
       <ScrollToTop />
+      <PageMeta />
       <ToastContainer />
 
       <Navbar />
@@ -41,6 +46,7 @@ const App = () => {
       <div className="w-full px-4 sm:px-6">
         <SearchBar />
 
+        <Suspense fallback={<div className="min-h-[60vh]" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/collection" element={<Collection />} />
@@ -64,6 +70,7 @@ const App = () => {
           <Route path="/returns" element={<Returns />} />
           <Route path="/terms" element={<Terms />} />
         </Routes>
+        </Suspense>
 
         <WhatsAppChat />
       </div>

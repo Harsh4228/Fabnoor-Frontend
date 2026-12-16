@@ -4,6 +4,7 @@ import axios from 'axios'
 import Title from '../components/Title'
 import { assets } from '../assets/assets'
 import Newsletter from '../components/Newsletter'
+import { optimized } from "../utils/image";
 
 const About = () => {
   const [aboutImg, setAboutImg] = useState(null)
@@ -35,7 +36,7 @@ const About = () => {
             ) : (
               <img
                 className='w-full rounded-2xl shadow-2xl hover:scale-105 transition-transform duration-500'
-                src={aboutImg || assets.about_img}
+                src={optimized(aboutImg || assets.about_img, 900)} loading="lazy"
                 alt="Fabnoor About"
               />
             )}

@@ -2,6 +2,7 @@ import { useMemo, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { assets } from "../assets/assets";
 import axios from "axios";
+import { optimized } from "../utils/image";
 
 const CategoryShowcase = () => {
   const [categoriesData, setCategoriesData] = useState([]);
@@ -92,7 +93,7 @@ const CategoryShowcase = () => {
                 {/* Small Square Card */}
                 <div className="relative w-20 md:w-24 mx-auto rounded-xl overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200 group-hover:border-rose-300 transition-all duration-300 shadow-sm group-hover:shadow-md aspect-[3/4]">
                   <img
-                    src={cat.image}
+                    src={optimized(cat.image, 500)} loading="lazy"
                     alt={cat.name}
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                   />

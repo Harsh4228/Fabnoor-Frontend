@@ -3,6 +3,8 @@ import { ShopContext } from "../context/ShopContext";
 import { assets } from "../assets/assets";
 import { FaTimes } from "react-icons/fa";
 import { formatNumber } from "../utils/price";
+import { findVariant } from "../utils/variant";
+import { optimized } from "../utils/image";
 
 const CartDrawer = () => {
   const {
@@ -38,14 +40,7 @@ const CartDrawer = () => {
       const product = products.find((p) => p._id === productId);
 
       if (product) {
-        let variant;
-        if (code) {
-          variant = product?.variants?.find((v) => v.code === code);
-        }
-        if (!variant) {
-          variant = product?.variants?.find((v) => v.color === color && (v.fabric === fabric || v.type === fabric)) ||
-            product?.variants?.[0];
-        }
+        const variant = findVariant(product, color, fabric, code);
 
         const discount = getProductDiscount(product);
         arr.push({
@@ -119,7 +114,7 @@ const CartDrawer = () => {
                 className="flex gap-3 border rounded-xl p-3"
               >
                 <img
-                  src={item.image}
+                  src={optimized(item.image, 200)} loading="lazy"
                   alt={item.name}
                   className="w-16 h-16 rounded-lg object-cover border"
                 />

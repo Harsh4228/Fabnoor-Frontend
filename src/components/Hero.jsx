@@ -1,9 +1,10 @@
 import { assets } from "../assets/assets";
 import { useEffect, useState, useRef } from "react";
 import axios from "axios";
+import { optimized } from "../utils/image";
 
 const Hero = ({ interval = 4000 }) => {
-  const [slides, setSlides] = useState([assets.Hero]);
+  const [slides, setSlides] = useState([]);
   const [index, setIndex] = useState(0);
   const timerRef = useRef(null);
   const [paused, setPaused] = useState(false);
@@ -18,9 +19,11 @@ const Hero = ({ interval = 4000 }) => {
         if (data.success && data.images?.length) {
           setSlides(data.images.map((img) => img.url));
           setIndex(0);
+        } else {
+          setSlides([assets.Hero]);
         }
       })
-      .catch(() => {/* keep default */});
+      .catch(() => setSlides([assets.Hero]));
   }, [backendUrl]);
 
   useEffect(() => {
@@ -29,7 +32,7 @@ const Hero = ({ interval = 4000 }) => {
 
     if (!paused) {
       timerRef.current = setInterval(() => {
-        setIndex((i) => (i + 1) % slides.length);
+        setIndex((i) => (i + 1) % (slides.length || 1));
       }, interval);
     }
 
@@ -68,8 +71,10 @@ const Hero = ({ interval = 4000 }) => {
         {slides.map((src, i) => (
           <img
             key={i}
-            src={src}
-            alt={`hero-${i}`}
+            src={optimized(src, 1600)}
+            loading={i === 0 ? "eager" : "lazy"}
+            fetchPriority={i === 0 ? "high" : "auto"}
+            alt="Fabnoor wholesale collection"
             className={`absolute inset-0 w-full h-full object-contain md:object-cover md:object-top transition-opacity duration-800 ${
               i === index ? "opacity-100" : "opacity-0"
             }`}

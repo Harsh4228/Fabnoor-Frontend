@@ -14,6 +14,8 @@ import { toast } from "react-toastify";
 import { formatNumber } from "../utils/price";
 import axios from "axios";
 import SetInfo from "../components/SetInfo";
+import { findVariant } from "../utils/variant";
+import { optimized } from "../utils/image";
 
 const SIZE_ORDER = [
   "S",
@@ -85,6 +87,14 @@ const Product = () => {
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
   useEffect(() => {
+    if (!productData?.name) return;
+    document.title = `${productData.name} | Fabnoor`;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", String(productData.description || "").slice(0, 160));
+  }, [productData]);
+
+  useEffect(() => {
     const fetchProduct = async () => {
       try {
         const { data } = await axios.get(
@@ -97,11 +107,7 @@ const Product = () => {
             // Auto-select variant from URL params (?color=&code=)
             const urlCode = searchParams.get("code");
             const urlColor = searchParams.get("color");
-            const matched =
-              (urlCode && product.variants.find((v) => v.code === urlCode)) ||
-              (urlColor &&
-                product.variants.find((v) => v.color === urlColor)) ||
-              product.variants[0];
+            const matched = findVariant(product, urlColor, "", urlCode);
             setSelectedVariant(matched);
             setSelectedImageIndex(0);
             setSelectedImage(matched.images?.[0] || "");
@@ -385,7 +391,7 @@ const Product = () => {
                 )}
 
                 <img
-                  src={selectedImage || assets.placeholder_image}
+                  src={optimized(selectedImage || assets.placeholder_image, 1000)}
                   alt={productData.name}
                   className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                 />
@@ -463,7 +469,7 @@ const Product = () => {
                       style={{ aspectRatio: "3/4" }}
                     >
                       <img
-                        src={img}
+                        src={optimized(img, 200)} loading="lazy"
                         className="w-full h-full object-cover"
                         alt=""
                       />
@@ -585,14 +591,10 @@ const Product = () => {
               <div className="mb-6">
                 <div className="flex gap-2 flex-wrap">
                   {productData.variants.map((v, idx) => {
-                    const isSelected =
-                      v.code === selectedVariant.code ||
-                      (v.color === selectedVariant.color &&
-                        v.fabric === selectedVariant.fabric &&
-                        !v.code);
+                    const isSelected = v === selectedVariant;
                     return (
                       <button
-                        key={v.code || `${v.color}-${idx}`}
+                        key={`${v.code}-${v.color}-${idx}`}
                         onClick={() => {
                           setSelectedVariant(v);
                           setSelectedImageIndex(0);
@@ -601,7 +603,7 @@ const Product = () => {
                         className={`flex flex-col items-center w-[66px] rounded-lg overflow-hidden border-2 transition-all duration-200 ${isSelected ? "border-pink-400 shadow-md shadow-pink-100" : "border-gray-200 hover:border-gray-300"}`}
                       >
                         <img
-                          src={v.images?.[0] || assets.placeholder_image}
+                          src={optimized(v.images?.[0] || assets.placeholder_image, 200)} loading="lazy"
                           className="w-full object-contain bg-gray-50"
                           style={{ aspectRatio: "3/4" }}
                           alt={v.color}
@@ -1090,7 +1092,7 @@ const Product = () => {
             )}
 
             <img
-              src={selectedImage}
+              src={optimized(selectedImage, 1800)}
               onDoubleClick={handleDoubleClick}
               onMouseDown={startDrag}
               onMouseMove={onDrag}

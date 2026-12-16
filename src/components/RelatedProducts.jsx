@@ -9,7 +9,7 @@ import axios from "axios";
 import PropTypes from 'prop-types';
 
 const RelatedProducts = ({ category, subCategory, currentProductId }) => {
-  const { getProductDiscount, addProductsToCache } = useContext(ShopContext);
+  const { getProductDiscount, addProductsToCache, setSearch, setShowSearch } = useContext(ShopContext);
   const [related, setRelated] = useState([]);
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
 

@@ -3,6 +3,7 @@ import { ShopContext } from "../context/ShopContext";
 import Title from "../components/Title";
 import ReviewModal from "../components/ReviewModal";
 import axios from "axios";
+import { optimized } from "../utils/image";
 
 const STATUS_STEPS = ["Order Placed", "Dispatched", "Out for Delivery", "Delivered", "Cancelled"];
 
@@ -140,7 +141,7 @@ const Order = () => {
                   <div className="flex gap-6 w-full">
                     <img
                       className="w-20 h-24 sm:w-24 sm:h-28 object-cover rounded-lg shadow-sm"
-                      src={item.image}
+                      src={optimized(item.image, 300)} loading="lazy"
                       alt={item.name}
                     />
 
@@ -353,7 +354,7 @@ const Order = () => {
                   {selectedOrder.items.map((i, idx) => (
                     <div key={idx} className="p-5 flex items-center gap-5 hover:bg-white transition-colors">
                       <div className="relative group">
-                        <img src={i.image} alt="" className="w-16 h-20 object-cover rounded-2xl shadow-md group-hover:scale-105 transition-transform duration-300" />
+                        <img src={optimized(i.image, 200)} loading="lazy" alt="" className="w-16 h-20 object-cover rounded-2xl shadow-md group-hover:scale-105 transition-transform duration-300" />
                         <div className="absolute -top-2 -right-2 bg-pink-500 text-white text-[8px] font-black w-5 h-5 rounded-lg flex items-center justify-center border-2 border-white shadow-lg">
                           {i.quantity}
                         </div>

@@ -5,6 +5,7 @@ import { formatNumber } from '../utils/price';
 import { assets } from '../assets/assets';
 import { FaWhatsapp, FaShoppingCart } from 'react-icons/fa';
 import { toast } from 'react-toastify';
+import { optimized } from "../utils/image";
 
 const SIZE_ORDER = ["S", "M", "L", "XL", "XXL", "XXXL", "4XL", "5XL", "6XL", "7XL", "Free Size"];
 const sortSizes = (sizes) => [...(sizes || [])].sort((a, b) => SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b));
@@ -73,7 +74,7 @@ const ProductCard = ({ item, variant, tag }) => {
             {/* Image Section */}
             <Link to={linkTo} className="relative aspect-[3/4] overflow-hidden bg-gray-50 flex-shrink-0">
                 <img
-                    src={variantImage}
+                    src={optimized(variantImage, 600)} loading="lazy"
                     alt={item.name}
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                 />

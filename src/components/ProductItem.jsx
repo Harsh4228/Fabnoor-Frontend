@@ -2,6 +2,7 @@ import { useContext, useState } from 'react'
 import PropTypes from 'prop-types'
 import { ShopContext } from '../context/ShopContext'
 import { Link } from 'react-router-dom';
+import { optimized } from "../utils/image";
 
 const ProductItem = ({ id, image, name, price, discount }) => {
     const { currency } = useContext(ShopContext);
@@ -36,7 +37,7 @@ const ProductItem = ({ id, image, name, price, discount }) => {
                 {imageUrl ? (
                     <img
                         className='w-full h-72 object-cover group-hover:scale-110 transition-transform duration-700 ease-out'
-                        src={imageUrl}
+                        src={optimized(imageUrl, 600)} loading="lazy"
                         alt={name}
                     />
                 ) : (

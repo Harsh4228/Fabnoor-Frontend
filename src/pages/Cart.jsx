@@ -10,6 +10,8 @@ import {
 } from "../utils/price";
 import SetInfo from "../components/SetInfo";
 import { toast } from "react-toastify";
+import { findVariant } from "../utils/variant";
+import { optimized } from "../utils/image";
 
 const SIZE_ORDER = ["S","M","L","XL","XXL","XXXL","4XL","5XL","6XL","7XL","Free Size"];
 const sortSizes = (sizes) =>
@@ -79,16 +81,7 @@ const Cart = () => {
   const getWholesaleVariant = (product, color, type, code) => {
     if (!product?.variants?.length) return null;
 
-    // try match selected variant
-    let v;
-    if (code) {
-      v = product.variants.find((x) => x.code === code);
-    }
-    if (!v) {
-      v =
-        product.variants.find((x) => x.color === color && x.type === type) ||
-        product.variants[0];
-    }
+    const v = findVariant(product, color, type, code);
 
     if (!v) return null;
 
@@ -225,7 +218,7 @@ const Cart = () => {
                   <div className="flex gap-4 items-center">
                     <div className="w-24 h-24 md:w-28 md:h-28 bg-gradient-to-br from-pink-50 to-rose-50 rounded-lg overflow-hidden flex-shrink-0">
                       <img
-                        src={v.image}
+                        src={optimized(v.image, 300)} loading="lazy"
                         alt={product.name}
                         className="w-full h-full object-cover"
                       />

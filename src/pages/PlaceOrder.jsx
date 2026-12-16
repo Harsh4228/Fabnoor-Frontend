@@ -5,10 +5,12 @@ import { assets } from "../assets/assets";
 import { ShopContext } from "../context/ShopContext";
 import { FaSpinner } from "react-icons/fa";
 import axios from "axios";
+import { toast } from "react-toastify";
 
 import Select from "react-select";
 import { Country, State } from "country-state-city";
 import { getPackPriceFromVariant } from "../utils/price";
+import { findVariant } from "../utils/variant";
 
 const PlaceOrder = () => {
   const [method, setMethod] = useState("cod");
@@ -212,14 +214,7 @@ const PlaceOrder = () => {
         const itemType = cartValue?.type || keyType;
         const itemCode = cartValue?.code || keyCode;
 
-        const matchedVariant =
-          (itemCode && product?.variants?.find((v) => v.code === itemCode)) ||
-          product?.variants?.find(
-            (v) =>
-              v.color === itemColor &&
-              (v.fabric === itemType || v.type === itemType),
-          ) ||
-          product?.variants?.[0];
+        const matchedVariant = findVariant(product, itemColor, itemType, itemCode);
 
         if (!matchedVariant) continue;
 

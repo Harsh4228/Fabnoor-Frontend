@@ -1,8 +1,7 @@
 
 
-import logo from './logo.png'
-import nitesh_img from './nitesh_img.png'
-import Hero from './Hero.png'
+import logo from './logo.webp'
+import Hero from './Hero.webp'
 import cart_icon from './cart_icon.png'
 import bin_icon from './bin_icon.png'
 import dropdown_icon from './dropdown_icon.png'
@@ -14,8 +13,8 @@ import star_dull_icon from './star_dull_icon.png'
 import star_icon from './star_icon.png'
 import support_img from './support_img.png'
 import menu_icon from './menu_icon.png'
-import about_img from './about_img.png'
-import contact_img from './contact_img.png'
+import about_img from './about_img.webp'
+import contact_img from './contact_img.webp'
 import razorpay_logo from './razorpay_logo.png'
 import stripe_logo from './stripe_logo.png'
 import cross_icon from './cross_icon.png'
@@ -23,7 +22,6 @@ import whatsapp_icon from './whatsapp-svgrepo-com.svg'
 
 export const assets = {
     logo,
-    nitesh_img,
     Hero,
     placeholder_image: logo,
     cart_icon,
