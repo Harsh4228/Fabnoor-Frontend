@@ -40,7 +40,8 @@ const CategoryShowcase = () => {
           .filter(catObj => categoryProductMap[catObj.name]) // Only if products exist
           .map(catObj => ({
             name: catObj.name,
-            image: categoryProductMap[catObj.name]
+            // the category's own photo if uploaded, else a product's
+            image: catObj.image || categoryProductMap[catObj.name]
           }));
 
         setCategoriesData(finalCategories);
