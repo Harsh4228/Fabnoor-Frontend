@@ -70,13 +70,13 @@ const ProductCard = ({ item, variant, tag }) => {
     };
 
     return (
-        <div className="group flex flex-col bg-white rounded-lg overflow-hidden transition-all duration-300 h-full">
+        <div className="group flex flex-col bg-white rounded-lg overflow-hidden border border-gold/20 hover:shadow-xl transition-all duration-300 h-full">
             {/* Image Section */}
             <Link to={linkTo} className="relative aspect-[3/4] overflow-hidden bg-gray-50 flex-shrink-0">
                 <img
                     src={optimized(variantImage, 600)} loading="lazy"
                     alt={item.name}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 />
                 
                 {/* Wishlist Button */}
@@ -121,7 +121,7 @@ const ProductCard = ({ item, variant, tag }) => {
             <div className="p-3 flex flex-col flex-1 bg-white">
                 {/* Product Name */}
                 <Link to={linkTo}>
-                    <h3 className="text-sm md:text-base font-medium text-gray-900 line-clamp-2 mb-1 group-hover:text-rose-600 transition-colors leading-tight">
+                    <h3 className="font-serif font-semibold text-base md:text-lg text-gray-900 line-clamp-2 mb-1 group-hover:text-rose-600 transition-colors leading-tight">
                         {item.name}
                     </h3>
                 </Link>
@@ -159,7 +159,7 @@ const ProductCard = ({ item, variant, tag }) => {
                 <div className="mt-auto flex flex-col gap-2">
                     <button
                         onClick={handleAddToCartClick}
-                        className="w-full bg-[#2d3436] hover:bg-black text-white py-2 px-3 rounded flex items-center justify-center gap-2 transition-all duration-300 shadow-sm"
+                        className="w-full bg-maroon hover:bg-maroon-dark text-white py-2.5 px-3 rounded-sm flex items-center justify-center gap-2 transition-all duration-300 shadow-sm"
                     >
                         <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -168,7 +168,7 @@ const ProductCard = ({ item, variant, tag }) => {
                     </button>
                     <button
                         onClick={handleWhatsAppInquiry}
-                        className="w-full bg-[#25D366] hover:bg-[#1faa53] text-white py-2 px-3 rounded flex items-center justify-center gap-2 transition-all duration-300 shadow-sm"
+                        className="w-full border border-[#1a8f47] text-[#1a7a3e] hover:bg-[#25D366] hover:text-white hover:border-[#25D366] py-2 px-3 rounded-sm flex items-center justify-center gap-2 transition-all duration-300 shadow-sm"
                     >
                         <FaWhatsapp size={14} className="flex-shrink-0" />
                         <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide whitespace-nowrap">Inquiry Now</span>

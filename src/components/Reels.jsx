@@ -4,6 +4,7 @@ import { ShopContext } from "../context/ShopContext";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { toast } from "react-toastify";
 import ScrollRow from "./ScrollRow";
+import SectionHeading from "./SectionHeading";
 
 // Plays only while on screen (saves mobile data). Tap to turn sound on or off.
 const ReelVideo = ({ src }) => {
@@ -93,26 +94,15 @@ const Reels = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center py-16">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-pink-500"></div>
-      </div>
-    );
-  }
+  if (loading) return null;
+
+  if (!reels.length) return null;
 
   return (
-  <div className="w-full py-8 bg-gradient-to-br from-pink-50 via-white to-rose-50">
+  <div className="w-full py-8">
     <div className="w-full px-0">
 
-      {/* TITLE */}
-      <div className="flex items-center justify-center gap-3 mb-5">
-        <div className="h-px w-6 bg-gradient-to-r from-transparent to-rose-300" />
-        <h2 className="text-xl md:text-2xl font-serif text-gray-900">
-          LATEST <span className="text-rose-500">VIDEOS</span>
-        </h2>
-        <div className="h-px w-6 bg-gradient-to-l from-transparent to-rose-300" />
-      </div>
+      <SectionHeading eyebrow="Watch" title="Latest Videos" />
 
       {/* REELS STRIP */}
       <ScrollRow className="gap-3 pb-3 snap-x snap-mandatory px-2">

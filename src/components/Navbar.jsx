@@ -27,7 +27,12 @@ function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
+    <header className="sticky top-0 z-50 bg-ivory shadow-sm">
+      {!globalDiscount?.isActive && (
+        <p className="bg-maroon text-ivory text-center text-[11px] md:text-xs tracking-widest uppercase py-1.5 px-3">
+          Wholesale only · Kurtis, suit sets &amp; dresses
+        </p>
+      )}
       {/* ================= TOP ANNOUNCEMENT BAR ================= */}
       {globalDiscount?.isActive && (
         <div className="bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 text-white text-sm py-2.5 overflow-hidden">
@@ -42,7 +47,7 @@ function Navbar() {
       )}
 
       {/* ================= LOGO + ICONS ================= */}
-      <div className="border-b border-gray-100">
+      <div className="border-b border-gold/20">
         <div className="flex items-center justify-between py-1 px-4 md:px-10 max-w-7xl mx-auto">
 
           {/* HAMBURGER — LEFT (mobile only) */}
@@ -102,8 +107,8 @@ function Navbar() {
       </div>
 
       {/* ================= DESKTOP MENU ================= */}
-      <nav className="hidden sm:block border-b bg-gradient-to-b from-white to-pink-50/20">
-        <ul className="flex justify-center gap-8 py-4 text-sm font-medium text-gray-700">
+      <nav className="hidden sm:block border-b border-gold/30">
+        <ul className="flex justify-center gap-10 py-3 text-xs font-semibold tracking-[0.18em] text-stone-700">
 
           {["Home", "Collection", "About", "Contact"].map((item) => (
             <NavLink

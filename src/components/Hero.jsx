@@ -2,6 +2,8 @@ import { assets } from "../assets/assets";
 import { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import { optimized } from "../utils/image";
+import { Link } from "react-router-dom";
+import { whatsappLink, DEALER_MESSAGE } from "../utils/whatsapp";
 
 const Hero = ({ interval = 4000 }) => {
   const [slides, setSlides] = useState([]);
@@ -45,81 +47,64 @@ const Hero = ({ interval = 4000 }) => {
   const prev = () => goTo(index - 1);
 
   return (
-    <div
-      className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-rose-50 to-white"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-      onTouchEnd={() => setPaused(false)}
-      onTouchCancel={() => setPaused(false)}
-    >
-      <div className="absolute top-0 right-0 w-96 h-96 bg-rose-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
-
-      <div className="w-full h-[60vw] sm:h-[400px] md:h-[520px] relative">
-        <div
-          ref={track}
-          onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-          className="flex h-full overflow-x-auto snap-x snap-mandatory overscroll-x-contain scrollbar-hide"
-        >
-          {slides.map((src, i) => (
-            <img
-              key={i}
-              src={optimized(src, 1600)}
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "auto"}
-              alt="Fabnoor wholesale collection"
-              draggable="false"
-              className="flex-none w-full h-full snap-center snap-always object-contain md:object-cover md:object-top"
-            />
-          ))}
-        </div>
-
-        {/* left/right arrows */}
-        <button
-          onClick={prev}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center text-white"
-          aria-label="Previous slide"
-        >
-          ‹
-        </button>
-        <button
-          onClick={next}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center text-white"
-          aria-label="Next slide"
-        >
-          ›
-        </button>
-
-        {/* simple indicators */}
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-6 flex gap-2">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              className={`w-2 h-2 rounded-full transition-colors ${
-                i === index ? "bg-white" : "bg-white/40"
-              }`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
+    <section className="relative -mx-4 sm:-mx-6 bg-ivory">
+      <div className="text-center px-5 pt-7 md:pt-10">
+        <p className="text-[11px] md:text-xs tracking-[0.3em] uppercase text-gold font-semibold">Wholesale ethnic wear from Surat</p>
+        <h1 className="mt-2 font-serif font-semibold text-4xl md:text-6xl leading-[1.05] text-maroon">
+          Dressed in <em className="font-serif font-medium text-rose-500">tradition</em>
+        </h1>
+        <p className="mt-3 text-sm md:text-base text-stone-600">Kurtis, suit sets and dresses in cotton and Dhabu prints, for shops and resellers.</p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link to="/collection" className="px-7 py-3 rounded-sm bg-maroon hover:bg-maroon-dark text-white text-xs md:text-sm font-semibold tracking-widest uppercase transition-colors">
+            View Collection
+          </Link>
+          <a href={whatsappLink(DEALER_MESSAGE)} target="_blank" rel="noopener noreferrer" className="px-7 py-3 rounded-sm border border-maroon text-maroon hover:bg-maroon hover:text-white text-xs md:text-sm font-semibold tracking-widest uppercase transition-colors">
+            Become a Dealer
+          </a>
         </div>
       </div>
 
-      <style>{`
-        @keyframes blob {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          33% { transform: translate(30px, -50px) scale(1.1); }
-          66% { transform: translate(-20px, 20px) scale(0.9); }
-        }
-        .animate-blob {
-          animation: blob 7s infinite;
-        }
-        .animation-delay-2000 {
-          animation-delay: 2s;
-        }
-      `}</style>
-    </div>
+      <div
+        className="relative mt-4 md:mt-6"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
+        onTouchStart={() => setPaused(true)}
+        onTouchEnd={() => setPaused(false)}
+        onTouchCancel={() => setPaused(false)}
+      >
+        <div
+          ref={track}
+          onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+          className="flex h-[60vw] sm:h-[400px] md:h-[500px] overflow-x-auto snap-x snap-mandatory overscroll-x-contain scrollbar-hide"
+        >
+          {slides.map((src, i) => (
+            <div key={i} className="flex-none w-full h-full snap-center snap-always">
+              <img
+                src={optimized(src, 1600)}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                alt="Fabnoor wholesale collection"
+                draggable="false"
+                className="w-full h-full object-contain object-bottom mix-blend-multiply"
+              />
+            </div>
+          ))}
+        </div>
+
+        {slides.length > 1 && (
+          <>
+            <button type="button" onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow text-maroon text-xl" aria-label="Previous slide">‹</button>
+            <button type="button" onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow text-maroon text-xl" aria-label="Next slide">›</button>
+            <div className="absolute left-1/2 -translate-x-1/2 bottom-3 flex gap-2">
+              {slides.map((_, i) => (
+                <button type="button" key={i} onClick={() => goTo(i)} className={`h-2 rounded-full transition-all ${i === index ? "w-6 bg-maroon" : "w-2 bg-maroon/40"}`} aria-label={`Go to slide ${i + 1}`} />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+      <div className="print-border" />
+    </section>
   );
 };
 

@@ -1,40 +1,35 @@
+import { Link } from "react-router-dom";
+import SectionHeading from "./SectionHeading";
 
-import { assets } from '../assets/assets'
+const icon = (d) => (
+  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
 
-const Ourpolicy = () => {
-  return (
-    <div className='bg-gradient-to-br from-pink-50 via-white to-rose-50 py-20'>
-      <div className='container mx-auto px-4'>
-        <div className='flex flex-col sm:flex-row justify-around gap-12 sm:gap-8 text-center text-xs sm:text-sm md:text-base text-gray-700'>
+const points = [
+  { title: "Set Packs", text: "Made for shops and resellers who buy in sets.", d: "M3 8l9-5 9 5-9 5-9-5zm0 4l9 5 9-5M3 16l9 5 9-5" },
+  { title: "Cotton & Dhabu", text: "Comfortable fabrics with traditional prints.", d: "M12 3v18M3 12h18M6 6l12 12M18 6L6 18" },
+  { title: "From Surat", text: "Sent to you from India's textile city.", d: "M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6zm10 0a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.6z" },
+  { title: "WhatsApp Support", text: "Ask about any design before you order.", d: "M21 12a9 9 0 01-13.4 7.9L3 21l1.2-4.4A9 9 0 1121 12z" },
+];
 
-          <div className='group hover:scale-105 transition-transform duration-300'>
-            <div className='bg-white rounded-full w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-5 flex items-center justify-center shadow-md group-hover:shadow-xl transition-shadow duration-300'>
-              <img src={assets.exchange_icon} className='w-10 sm:w-12' alt="Exchange Icon" />
-            </div>
-            <p className='font-bold text-gray-900 mb-2 text-base sm:text-lg'>Easy Exchange Policy</p>
-            <p className='text-gray-500 text-sm'>We offer hassle free exchange policy</p>
-          </div>
-
-          <div className='group hover:scale-105 transition-transform duration-300'>
-            <div className='bg-white rounded-full w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-5 flex items-center justify-center shadow-md group-hover:shadow-xl transition-shadow duration-300'>
-              <img src={assets.quality_icon} className='w-10 sm:w-12' alt="Quality Icon" />
-            </div>
-            <p className='font-bold text-gray-900 mb-2 text-base sm:text-lg'>7 Days Return Policy</p>
-            <p className='text-gray-500 text-sm'>We provide 7 days return policy</p>
-          </div>
-
-          <div className='group hover:scale-105 transition-transform duration-300'>
-            <div className='bg-white rounded-full w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-5 flex items-center justify-center shadow-md group-hover:shadow-xl transition-shadow duration-300'>
-              <img src={assets.support_img} className='w-10 sm:w-12' alt="Support Icon" />
-            </div>
-            <p className='font-bold text-gray-900 mb-2 text-base sm:text-lg'>Best Customer Support</p>
-            <p className='text-gray-500 text-sm'>We provide 24/7 customer support</p>
-          </div>
-
+const Ourpolicy = () => (
+  <section className="py-10 md:py-16">
+    <SectionHeading eyebrow="Why Fabnoor" title="Made for Your Shop" />
+    <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
+      {points.map((point) => (
+        <div key={point.title} className="text-center px-3 py-6 rounded-lg border border-gold/30 bg-white/60">
+          <div className="text-maroon flex justify-center mb-3">{icon(point.d)}</div>
+          <p className="font-serif font-semibold text-lg md:text-xl text-maroon">{point.title}</p>
+          <p className="mt-1 text-xs md:text-sm text-stone-600">{point.text}</p>
         </div>
-      </div>
+      ))}
     </div>
-  )
-}
+    <p className="text-center mt-6 text-sm">
+      <Link to="/returns" className="underline underline-offset-4 text-stone-600 hover:text-maroon">Returns and exchange policy</Link>
+    </p>
+  </section>
+);
 
-export default Ourpolicy
+export default Ourpolicy;

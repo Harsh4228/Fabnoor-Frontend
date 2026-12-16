@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Prata&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Prata&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -12,6 +12,25 @@
 
 .prata-regular {
   font-family: "Prata", serif;
+}
+
+body {
+  background-color: #FBF6EE;
+  color: #2B1B17;
+}
+
+h1,
+h2 {
+  letter-spacing: 0.01em;
+}
+
+/* thin block-print style border */
+.print-border {
+  height: 10px;
+  background:
+    radial-gradient(circle at 5px 5px, #B8893B 2px, transparent 2.5px) 0 0 / 18px 10px,
+    radial-gradient(circle at 14px 5px, #6E1423 1.5px, transparent 2px) 0 0 / 18px 10px;
+  opacity: 0.6;
 }
 
 /* Active nav underline */
@@ -49,7 +68,7 @@ a {
 
 @media (max-width: 640px) {
   a.active {
-    background-color: black;
+    background-color: #6E1423;
     color: white;
   }
 }

@@ -4,6 +4,7 @@ import { ShopContext } from "../context/ShopContext";
 import { assets } from "../assets/assets";
 import { getPerPiecePrice, formatNumber, getPackPrice } from "../utils/price";
 import ProductCard from "./ProductCard";
+import SectionHeading from "./SectionHeading";
 import axios from "axios";
 
 const BestSeller = () => {
@@ -33,25 +34,15 @@ const BestSeller = () => {
 
 
 
+  if (!bestSellers.length) return null;
+
   return (
-    <section className="my-12 md:my-16 py-8 md:py-12 bg-gradient-to-b from-white to-pink-50/10">
-      {/* Title Section */}
-      <div className="text-center pb-8 md:pb-12 max-w-3xl mx-auto px-4">
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <div className="h-px w-8 md:w-12 bg-gradient-to-r from-transparent to-rose-300" />
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif text-gray-900">
-            BEST <span className="text-rose-500">SELLER</span>
-          </h2>
-          <div className="h-px w-8 md:w-12 bg-gradient-to-l from-transparent to-rose-300" />
-        </div>
-        <p className="mt-3 text-sm md:text-base text-gray-600 max-w-xl mx-auto">
-          Discover our most-loved pieces, handpicked by customers who embraced their style
-        </p>
-      </div>
+    <section className="py-10 md:py-16">
+      <SectionHeading eyebrow="Most loved" title="Best Sellers" />
 
       {/* Products Grid */}
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
+      <div className="container mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 md:gap-6 max-w-7xl mx-auto">
           {bestSellers.flatMap((item) =>
             (item.variants || []).map((variant) => {
               const variantImage = variant.images?.[0] || assets.placeholder_image;
@@ -72,9 +63,9 @@ const BestSeller = () => {
         <div className="text-center mt-10 md:mt-12">
           <Link
             to="/collection"
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-rose-400 to-pink-400 hover:from-rose-500 hover:to-pink-500 text-white font-medium px-6 md:px-8 py-3 md:py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-sm border border-maroon text-maroon hover:bg-maroon hover:text-white text-xs md:text-sm font-semibold tracking-widest uppercase transition-colors"
           >
-            <span className="text-sm md:text-base">VIEW ALL COLLECTION</span>
+            <span>View all collection</span>
             <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
