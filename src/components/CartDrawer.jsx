@@ -5,10 +5,11 @@ import { FaTimes } from "react-icons/fa";
 import { formatNumber } from "../utils/price";
 import { findVariant } from "../utils/variant";
 import { optimized } from "../utils/image";
+import useScrollLock from "../hooks/useScrollLock";
 
 const CartDrawer = () => {
   const {
-    showCartDrawer,
+    showCartDrawer, holdCartDrawer,
     setShowCartDrawer,
     cartItems,
     products,
@@ -78,6 +79,8 @@ const CartDrawer = () => {
   const subtotal = getCartAmount();
   const total = subtotal + delivery_fee;
 
+  useScrollLock(showCartDrawer);
+
   if (!showCartDrawer) return null;
 
   return (
@@ -89,7 +92,12 @@ const CartDrawer = () => {
       />
 
       {/* drawer */}
-      <div className="absolute right-0 top-0 h-full w-[85%] sm:w-[420px] bg-white shadow-2xl flex flex-col">
+      <div
+        onPointerDown={holdCartDrawer}
+        onPointerEnter={holdCartDrawer}
+        onWheel={holdCartDrawer}
+        className="absolute right-0 top-0 h-full w-[85%] sm:w-[420px] bg-white shadow-2xl flex flex-col"
+      >
         {/* header */}
         <div className="flex items-center justify-between px-4 py-4 border-b">
           <h2 className="text-lg font-semibold">Your Cart</h2>
@@ -102,7 +110,7 @@ const CartDrawer = () => {
         </div>
 
         {/* items (scrollable) */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-4">
           {cartList.length === 0 ? (
             <div className="text-center text-gray-500 mt-10">
               Cart is empty 🛒

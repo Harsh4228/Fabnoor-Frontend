@@ -4,6 +4,7 @@ import Title from "../components/Title";
 import ReviewModal from "../components/ReviewModal";
 import axios from "axios";
 import { optimized } from "../utils/image";
+import useScrollLock from "../hooks/useScrollLock";
 
 const STATUS_STEPS = ["Order Placed", "Dispatched", "Out for Delivery", "Delivered", "Cancelled"];
 
@@ -13,6 +14,7 @@ const Order = () => {
 
   const [orderData, setOrderData] = useState([]);
   const [selectedOrder, setSelectedOrder] = useState(null);
+  useScrollLock(!!selectedOrder);
 
   // Pagination state
   const [totalCount, setTotalCount] = useState(0);

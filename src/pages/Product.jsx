@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState, useRef } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 import { assets } from "../assets/assets";
@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 import { formatNumber } from "../utils/price";
 import axios from "axios";
 import SetInfo from "../components/SetInfo";
+import ProductGallery from "../components/ProductGallery";
 import { findVariant } from "../utils/variant";
 import { optimized } from "../utils/image";
 
@@ -67,22 +68,12 @@ const Product = () => {
 
   const [productData, setProductData] = useState(null);
   const [selectedVariant, setSelectedVariant] = useState(null);
-  const [selectedImage, setSelectedImage] = useState("");
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [reviews, setReviews] = useState([]);
   const [avgRating, setAvgRating] = useState(0);
   const [reviewsTotal, setReviewsTotal] = useState(0);
   const [reviewsLoading, setReviewsLoading] = useState(false);
   const [showAllReviews, setShowAllReviews] = useState(true);
   const [activeTab, setActiveTab] = useState("details");
-  const [isPreviewOpen, setIsPreviewOpen] = useState(false);
-  const [zoom, setZoom] = useState(1);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isDragging, setIsDragging] = useState(false);
-  const [showZoomHint, setShowZoomHint] = useState(false);
-  const dragStart = useRef({ x: 0, y: 0 });
-  const lastWheelRef = useRef(0);
-  const touchStartX = useRef(null);
 
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
@@ -123,8 +114,6 @@ const Product = () => {
             const urlColor = searchParams.get("color");
             const matched = findVariant(product, urlColor, "", urlCode);
             setSelectedVariant(matched);
-            setSelectedImageIndex(0);
-            setSelectedImage(matched.images?.[0] || "");
             if (addProductsToCache) addProductsToCache([product]);
           }
         }
@@ -156,47 +145,6 @@ const Product = () => {
     };
     fetchReviews();
   }, [productId, backendUrl]);
-
-  useEffect(() => {
-    if (!selectedVariant) return;
-    const imgs = selectedVariant.images || [];
-    const idx = Math.min(
-      Math.max(0, selectedImageIndex),
-      Math.max(0, imgs.length - 1),
-    );
-    setSelectedImage(imgs[idx] || "");
-  }, [selectedVariant, selectedImageIndex]);
-
-  const prevImage = () => {
-    const imgs = selectedVariant?.images || [];
-    if (!imgs.length) return;
-    setSelectedImageIndex((s) => (s - 1 + imgs.length) % imgs.length);
-  };
-
-  const nextImage = () => {
-    const imgs = selectedVariant?.images || [];
-    if (!imgs.length) return;
-    setSelectedImageIndex((s) => (s + 1) % imgs.length);
-  };
-
-  const handleWheel = (e) => {
-    const now = Date.now();
-    if (now - lastWheelRef.current < 180) return;
-    lastWheelRef.current = now;
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (delta > 0) nextImage();
-    else if (delta < 0) prevImage();
-  };
-
-  const handleKey = (e) => {
-    if (e.key === "ArrowLeft") prevImage();
-    if (e.key === "ArrowRight") nextImage();
-  };
-
-  useEffect(() => {
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [selectedVariant]);
 
   if (!productData || !selectedVariant) {
     return (
@@ -303,41 +251,6 @@ const Product = () => {
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
-  const handleDoubleClick = () => {
-    if (zoom === 1) setZoom(2.5);
-    else {
-      setZoom(1);
-      setPosition({ x: 0, y: 0 });
-    }
-  };
-
-  const startDrag = (e) => {
-    if (zoom === 1) return;
-    setIsDragging(true);
-    const p = e.touches ? e.touches[0] : e;
-    dragStart.current = {
-      x: p.clientX - position.x,
-      y: p.clientY - position.y,
-    };
-  };
-
-  const onDrag = (e) => {
-    if (!isDragging || zoom === 1) return;
-    const p = e.touches ? e.touches[0] : e;
-    setPosition({
-      x: p.clientX - dragStart.current.x,
-      y: p.clientY - dragStart.current.y,
-    });
-  };
-
-  const endDrag = () => setIsDragging(false);
-
-  const closePreview = () => {
-    setIsPreviewOpen(false);
-    setZoom(1);
-    setPosition({ x: 0, y: 0 });
-  };
-
   return (
     <div className="min-h-screen bg-[#faf9f7] overflow-x-hidden">
       <div className="border-t pt-6 pb-16">
@@ -346,30 +259,11 @@ const Product = () => {
           <div className="flex flex-col md:flex-row gap-8 md:gap-10">
             {/* ── LEFT: GALLERY ── */}
             <div className="w-full md:w-[46%] flex-shrink-0 min-w-0">
-              {/* Main Image */}
-              <div
-                className="relative rounded-2xl overflow-hidden bg-white shadow-lg group cursor-pointer"
-                style={{ aspectRatio: "3/4", width: "100%" }}
-                onWheel={handleWheel}
-                onTouchStart={(e) =>
-                  (touchStartX.current = e.touches?.[0]?.clientX)
-                }
-                onTouchEnd={(e) => {
-                  const endX = e.changedTouches?.[0]?.clientX;
-                  if (touchStartX.current == null || endX == null) return;
-                  const diff = touchStartX.current - endX;
-                  if (Math.abs(diff) > 40) {
-                    if (diff > 0) nextImage();
-                    else prevImage();
-                  }
-                  touchStartX.current = null;
-                }}
-                onClick={() => {
-                  setIsPreviewOpen(true);
-                  setZoom(1);
-                  setPosition({ x: 0, y: 0 });
-                  setShowZoomHint(true);
-                }}
+              <ProductGallery
+                key={`${selectedVariant.code}-${selectedVariant.color}-${selectedVariant.fabric}`}
+                images={images}
+                alt={productData.name}
+                placeholder={assets.placeholder_image}
               >
                 {discount > 0 && (
                   <span className="absolute top-3 left-3 z-10 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-md pointer-events-none">
@@ -397,103 +291,16 @@ const Product = () => {
                   </span>
                 )}
                 {stock === 0 && (
-                  <div className="absolute inset-0 z-10 bg-black/40 flex items-center justify-center pointer-events-none">
+                  <div className="absolute inset-0 z-30 bg-black/40 flex items-center justify-center pointer-events-none">
                     <span className="bg-white text-gray-800 font-bold text-sm px-5 py-2.5 rounded-full shadow-xl">
                       Out of Stock
                     </span>
                   </div>
                 )}
-
-                <img
-                  src={optimized(selectedImage || assets.placeholder_image, 1000)}
-                  alt={productData.name}
-                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-
-                {images.length > 1 && (
-                  <>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        prevImage();
-                      }}
-                      className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-gray-700 shadow hover:bg-white transition opacity-0 group-hover:opacity-100"
-                    >
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2.5}
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M15.75 19.5L8.25 12l7.5-7.5"
-                        />
-                      </svg>
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        nextImage();
-                      }}
-                      className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-white/80 rounded-full flex items-center justify-center text-gray-700 shadow hover:bg-white transition opacity-0 group-hover:opacity-100"
-                    >
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={2.5}
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M8.25 4.5l7.5 7.5-7.5 7.5"
-                        />
-                      </svg>
-                    </button>
-                  </>
-                )}
-
-                {images.length > 1 && (
-                  <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 pointer-events-none">
-                    {images.map((_, i) => (
-                      <span
-                        key={i}
-                        className={`rounded-full transition-all duration-300 ${selectedImageIndex === i ? "w-5 h-2 bg-white" : "w-2 h-2 bg-white/50"}`}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Thumbnail Strip */}
-              {images.length > 1 && (
-                <div
-                  className="flex gap-2 mt-3 overflow-x-auto pb-1"
-                  style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-                >
-                  {images.map((img, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setSelectedImageIndex(i)}
-                      className={`flex-shrink-0 w-14 rounded-lg overflow-hidden border-2 transition-all duration-200 ${selectedImageIndex === i ? "border-pink-400 shadow-sm" : "border-gray-200 hover:border-gray-300"}`}
-                      style={{ aspectRatio: "3/4" }}
-                    >
-                      <img
-                        src={optimized(img, 200)} loading="lazy"
-                        className="w-full h-full object-cover"
-                        alt=""
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
+              </ProductGallery>
 
               <p className="text-center text-[11px] text-gray-400 mt-2 tracking-wide">
-                Tap to expand · Swipe to browse
+                Tap photo to zoom · Swipe to browse
               </p>
             </div>
 
@@ -611,8 +418,6 @@ const Product = () => {
                         key={`${v.code}-${v.color}-${idx}`}
                         onClick={() => {
                           setSelectedVariant(v);
-                          setSelectedImageIndex(0);
-                          setSelectedImage(v.images?.[0] || "");
                         }}
                         className={`flex flex-col items-center w-[66px] rounded-lg overflow-hidden border-2 transition-all duration-200 ${isSelected ? "border-pink-400 shadow-md shadow-pink-100" : "border-gray-200 hover:border-gray-300"}`}
                       >
@@ -984,148 +789,6 @@ const Product = () => {
           </div>
         </div>
       </div>
-
-      {/* ── PREVIEW MODAL ── */}
-      {isPreviewOpen && (
-        <div
-          onClick={closePreview}
-          className="fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-center"
-        >
-          {showZoomHint && (
-            <div className="absolute top-5 left-1/2 -translate-x-1/2 z-50 bg-white/10 text-white px-4 py-1.5 rounded-full text-xs font-medium border border-white/20 whitespace-nowrap">
-              Double-tap to zoom · Swipe to browse
-            </div>
-          )}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            onWheel={(e) => {
-              if (e.ctrlKey || e.metaKey || zoom > 1 || e.deltaY) {
-                e.preventDefault();
-                let newZoom = Math.min(Math.max(1, zoom - e.deltaY * 0.01), 5);
-                setZoom(newZoom);
-                if (newZoom === 1) setPosition({ x: 0, y: 0 });
-              } else {
-                handleWheel(e);
-              }
-            }}
-            onTouchStart={(e) =>
-              (touchStartX.current = e.touches?.[0]?.clientX)
-            }
-            onTouchEnd={(e) => {
-              const endX = e.changedTouches?.[0]?.clientX;
-              if (touchStartX.current == null || endX == null) return;
-              const diff = touchStartX.current - endX;
-              if (Math.abs(diff) > 40 && zoom === 1) {
-                if (diff > 0) nextImage();
-                else prevImage();
-              }
-              touchStartX.current = null;
-            }}
-            className="relative w-full max-w-4xl h-[85vh] overflow-hidden flex items-center justify-center group"
-          >
-            <button
-              onClick={closePreview}
-              className="absolute top-2 right-3 z-50 w-9 h-9 bg-white/10 hover:bg-white/25 rounded-full flex items-center justify-center text-white border border-white/20"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-
-            {images.length > 1 && (
-              <>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    prevImage();
-                    setZoom(1);
-                    setPosition({ x: 0, y: 0 });
-                  }}
-                  className={`absolute left-3 z-40 w-10 h-10 bg-white/10 hover:bg-white/25 rounded-full flex items-center justify-center text-white border border-white/20 opacity-0 group-hover:opacity-100 transition ${zoom > 1 ? "hidden" : ""}`}
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M15.75 19.5L8.25 12l7.5-7.5"
-                    />
-                  </svg>
-                </button>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    nextImage();
-                    setZoom(1);
-                    setPosition({ x: 0, y: 0 });
-                  }}
-                  className={`absolute right-3 z-40 w-10 h-10 bg-white/10 hover:bg-white/25 rounded-full flex items-center justify-center text-white border border-white/20 opacity-0 group-hover:opacity-100 transition ${zoom > 1 ? "hidden" : ""}`}
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M8.25 4.5l7.5 7.5-7.5 7.5"
-                    />
-                  </svg>
-                </button>
-              </>
-            )}
-
-            {images.length > 1 && (
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-                {images.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setSelectedImageIndex(i)}
-                    className={`rounded-full transition-all ${selectedImageIndex === i ? "w-5 h-2 bg-white" : "w-2 h-2 bg-white/40 hover:bg-white/70"}`}
-                  />
-                ))}
-              </div>
-            )}
-
-            <img
-              src={optimized(selectedImage, 1800)}
-              onDoubleClick={handleDoubleClick}
-              onMouseDown={startDrag}
-              onMouseMove={onDrag}
-              onMouseUp={endDrag}
-              onMouseLeave={endDrag}
-              onTouchStart={startDrag}
-              onTouchMove={onDrag}
-              onTouchEnd={endDrag}
-              className={`select-none max-w-full max-h-full object-contain ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}
-              style={{
-                transform: `translate(${position.x}px, ${position.y}px) scale(${zoom})`,
-                transition: isDragging ? "none" : "transform 0.2s ease",
-                touchAction: "none",
-              }}
-              alt={productData.name}
-            />
-          </div>
-        </div>
-      )}
     </div>
   );
 };

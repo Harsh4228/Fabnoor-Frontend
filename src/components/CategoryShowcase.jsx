@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { assets } from "../assets/assets";
 import axios from "axios";
 import { optimized } from "../utils/image";
+import ScrollRow from "./ScrollRow";
 
 const CategoryShowcase = () => {
   const [categoriesData, setCategoriesData] = useState([]);
@@ -79,7 +80,7 @@ const CategoryShowcase = () => {
         </div>
 
         {/* Categories */}
-        <div className="flex gap-2 md:gap-3 overflow-x-auto scrollbar-hide pb-2 px-2">
+        <ScrollRow className="gap-2 md:gap-3 pb-2 px-2">
           {categories.map((cat) => (
             <div
               key={cat.name}
@@ -127,7 +128,7 @@ const CategoryShowcase = () => {
               </p>
             </div>
           ))}
-        </div>
+        </ScrollRow>
       </div>
 
       {/* Hide scrollbar */}

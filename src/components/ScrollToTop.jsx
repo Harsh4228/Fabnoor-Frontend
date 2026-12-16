@@ -1,21 +1,49 @@
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect, useLayoutEffect } from "react";
+import { useLocation, useNavigationType } from "react-router-dom";
 
+const positions = new Map(); // history entry -> scroll position
+
+// New pages start at the top; going back returns to where you were.
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, key } = useLocation();
+  const type = useNavigationType();
 
   useEffect(() => {
-    // Small timeout to ensure route change and DOM updates are complete
-    const timer = setTimeout(() => {
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: "instant"
-      });
-    }, 0);
+    window.history.scrollRestoration = "manual";
+  }, []);
 
-    return () => clearTimeout(timer);
-  }, [pathname]);
+  // A layout effect, so it is detached before the next page can move the scroll
+  useLayoutEffect(() => {
+    const save = () => positions.set(key, window.scrollY);
+    window.addEventListener("scroll", save, { passive: true });
+    return () => window.removeEventListener("scroll", save);
+  }, [key]);
+
+  useLayoutEffect(() => {
+    const target = type === "POP" ? positions.get(key) || 0 : 0;
+    window.scrollTo({ top: target, behavior: "instant" });
+    if (!target) return;
+
+    // Content arrives after the route does and shifts the page, so hold the
+    // position for a few seconds or until the visitor touches anything.
+    let frame;
+    const stopAt = Date.now() + 3000;
+    const hold = () => {
+      if (Math.abs(window.scrollY - target) > 2) {
+        window.scrollTo({ top: target, behavior: "instant" });
+      }
+      if (Date.now() < stopAt) frame = requestAnimationFrame(hold);
+    };
+    hold();
+    const inputs = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const cancel = () => cancelAnimationFrame(frame);
+    inputs.forEach((e) => window.addEventListener(e, cancel, { passive: true }));
+    return () => {
+      cancel();
+      inputs.forEach((e) => window.removeEventListener(e, cancel));
+    };
+    // only a change of page should move the scroll position
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return null;
 };

@@ -6,9 +6,7 @@ import { optimized } from "../utils/image";
 const Hero = ({ interval = 4000 }) => {
   const [slides, setSlides] = useState([]);
   const [index, setIndex] = useState(0);
-  const timerRef = useRef(null);
   const [paused, setPaused] = useState(false);
-  const touchStartX = useRef(null);
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
   /* Fetch hero images from backend; fall back to local asset */
@@ -26,60 +24,56 @@ const Hero = ({ interval = 4000 }) => {
       .catch(() => setSlides([assets.Hero]));
   }, [backendUrl]);
 
+  const track = useRef(null);
+  const goTo = (i) => {
+    const el = track.current;
+    if (!el || !slides.length) return;
+    el.scrollTo({ left: ((i + slides.length) % slides.length) * el.clientWidth, behavior: "smooth" });
+  };
+
+  // advance by itself unless the visitor is using it or prefers no motion
   useEffect(() => {
-    // clear any existing timer
-    if (timerRef.current) clearInterval(timerRef.current);
+    if (paused || slides.length < 2) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) goTo(index + 1);
+    }, interval);
+    return () => clearInterval(timer);
+  }, [interval, slides.length, paused, index]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    if (!paused) {
-      timerRef.current = setInterval(() => {
-        setIndex((i) => (i + 1) % (slides.length || 1));
-      }, interval);
-    }
-
-    return () => clearInterval(timerRef.current);
-  }, [interval, slides.length, paused]);
-
-  const next = () => setIndex((i) => (i + 1) % slides.length);
-  const prev = () => setIndex((i) => (i - 1 + slides.length) % slides.length);
+  const next = () => goTo(index + 1);
+  const prev = () => goTo(index - 1);
 
   return (
     <div
       className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-rose-50 to-white"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      tabIndex={0}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => setPaused(false)}
+      onTouchCancel={() => setPaused(false)}
     >
       <div className="absolute top-0 right-0 w-96 h-96 bg-rose-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
 
-      <div
-        className="w-full h-[60vw] sm:h-[400px] md:h-[520px] relative"
-        onTouchStart={(e) => (touchStartX.current = e.touches?.[0]?.clientX)}
-        onTouchEnd={(e) => {
-          const endX = e.changedTouches?.[0]?.clientX;
-          if (touchStartX.current == null || endX == null) return;
-          const diff = touchStartX.current - endX;
-          if (Math.abs(diff) > 40) {
-            if (diff > 0) next();
-            else prev();
-          }
-          touchStartX.current = null;
-        }}
-      >
-        {slides.map((src, i) => (
-          <img
-            key={i}
-            src={optimized(src, 1600)}
-            loading={i === 0 ? "eager" : "lazy"}
-            fetchPriority={i === 0 ? "high" : "auto"}
-            alt="Fabnoor wholesale collection"
-            className={`absolute inset-0 w-full h-full object-contain md:object-cover md:object-top transition-opacity duration-800 ${
-              i === index ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
+      <div className="w-full h-[60vw] sm:h-[400px] md:h-[520px] relative">
+        <div
+          ref={track}
+          onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+          className="flex h-full overflow-x-auto snap-x snap-mandatory overscroll-x-contain scrollbar-hide"
+        >
+          {slides.map((src, i) => (
+            <img
+              key={i}
+              src={optimized(src, 1600)}
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
+              alt="Fabnoor wholesale collection"
+              draggable="false"
+              className="flex-none w-full h-full snap-center snap-always object-contain md:object-cover md:object-top"
+            />
+          ))}
+        </div>
 
         {/* left/right arrows */}
         <button
@@ -102,7 +96,7 @@ const Hero = ({ interval = 4000 }) => {
           {slides.map((_, i) => (
             <button
               key={i}
-              onClick={() => setIndex(i)}
+              onClick={() => goTo(i)}
               className={`w-2 h-2 rounded-full transition-colors ${
                 i === index ? "bg-white" : "bg-white/40"
               }`}

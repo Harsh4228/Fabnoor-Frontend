@@ -856,6 +856,7 @@ export const ShopContextProvider = ({ children }) => {
         // ✅ CART DRAWER
         showCartDrawer,
         setShowCartDrawer,
+        holdCartDrawer: clearAutoClose,
 
         cartItems,
         setCartItems,

@@ -1,8 +1,40 @@
-import { useContext, useEffect, useState, useCallback } from "react";
+import { useContext, useEffect, useState, useCallback, useRef } from "react";
 import axios from "axios";
 import { ShopContext } from "../context/ShopContext";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { toast } from "react-toastify";
+import ScrollRow from "./ScrollRow";
+
+// Plays only while on screen (saves mobile data). Tap to turn sound on or off.
+const ReelVideo = ({ src }) => {
+  const ref = useRef(null);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const video = ref.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else {
+          video.pause();
+          setMuted(true);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Turn sound on" : "Turn sound off"} className="block w-full h-full">
+      <video ref={ref} src={src} muted={muted} loop playsInline preload="metadata" className="w-full h-full object-cover" />
+      <span className="absolute top-2 right-2 z-20 px-2 py-1 rounded-full bg-black/50 text-white text-xs">
+        {muted ? "🔇" : "🔊"}
+      </span>
+    </button>
+  );
+};
 
 const Reels = () => {
   const { token } = useContext(ShopContext);
@@ -83,7 +115,7 @@ const Reels = () => {
       </div>
 
       {/* REELS STRIP */}
-      <div className="flex gap-3 overflow-x-auto pb-3 scrollbar-hide snap-x snap-mandatory px-2">
+      <ScrollRow className="gap-3 pb-3 snap-x snap-mandatory px-2">
         {reels.map((reel) => {
           const liked = reel.likes?.includes("me");
 
@@ -101,20 +133,13 @@ const Reels = () => {
               "
             >
               {/* VIDEO */}
-              <video
-                src={reel.videoUrl}
-                className="w-full h-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-              />
+              <ReelVideo src={reel.videoUrl} />
 
               {/* OVERLAY */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
               {/* CONTENT */}
-              <div className="absolute inset-0 flex flex-col justify-end p-3">
+              <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-3">
                 <p className="text-white text-xs mb-2 line-clamp-2 font-medium">
                   {reel.caption}
                 </p>
@@ -122,7 +147,7 @@ const Reels = () => {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => toggleLike(reel._id)}
-                    className="flex items-center gap-1.5 text-white hover:scale-105 transition"
+                    className="pointer-events-auto flex items-center gap-1.5 text-white hover:scale-105 transition"
                   >
                     {liked ? (
                       <FaHeart className="text-lg text-pink-500" />
@@ -133,29 +158,13 @@ const Reels = () => {
                       {reel.likes?.length || 0}
                     </span>
                   </button>
-
-                  <button className="ml-auto px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-[11px] rounded-full hover:bg-white/30 transition">
-                    View
-                  </button>
                 </div>
               </div>
 
-              {/* PLAY ICON */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                <div className="w-12 h-12 bg-white/25 backdrop-blur-sm rounded-full flex items-center justify-center">
-                  <svg
-                    className="w-6 h-6 text-white"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-              </div>
             </div>
           );
         })}
-      </div>
+      </ScrollRow>
 
     </div>
   </div>

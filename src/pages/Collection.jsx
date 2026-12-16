@@ -8,6 +8,7 @@ import { getPerPiecePrice, formatNumber, getPackPrice } from "../utils/price";
 import SetInfo from "../components/SetInfo";
 import ProductCard from "../components/ProductCard";
 import axios from "axios";
+import useScrollLock from "../hooks/useScrollLock";
 
 const Collection = () => {
   const { search, showSearch, getProductDiscount, addProductsToCache } = useContext(ShopContext);
@@ -18,6 +19,7 @@ const Collection = () => {
   const urlSubCategory = searchParams.get("subCategory");
 
   const [showFilter, setShowFilter] = useState(false);
+  useScrollLock(showFilter);
   const [showSort, setShowSort] = useState(false);
   const mobileSortRef = useRef(null);
   const desktopSortRef = useRef(null);

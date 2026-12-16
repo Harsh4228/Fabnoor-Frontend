@@ -19,9 +19,24 @@ a.active hr {
   display: block;
 }
 
-/* Hide scrollbar */
-::-webkit-scrollbar {
-  display: none;
+/* Phones hide scrollbars themselves; keep them for mouse users */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* no 300ms double-tap delay on controls */
+button,
+a {
+  touch-action: manipulation;
+}
+
+/* iPhone zooms the whole page on inputs with text under 16px */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 .scrollbar-hide::-webkit-scrollbar {
