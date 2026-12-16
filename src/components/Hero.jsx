@@ -50,15 +50,15 @@ const Hero = ({ interval = 4000 }) => {
     <section className="relative -mx-4 sm:-mx-6 bg-ivory">
       <div className="text-center px-5 pt-7 md:pt-10">
         <p className="text-[11px] md:text-xs tracking-[0.3em] uppercase text-gold font-semibold">Wholesale ethnic wear from Surat</p>
-        <h1 className="mt-2 font-serif font-semibold text-4xl md:text-6xl leading-[1.05] text-maroon">
+        <h1 className="mt-2 font-serif font-semibold text-4xl md:text-6xl leading-[1.05] text-primary">
           Dressed in <em className="font-serif font-medium text-rose-500">tradition</em>
         </h1>
         <p className="mt-3 text-sm md:text-base text-stone-600">Kurtis, suit sets and dresses in cotton and Dhabu prints, for shops and resellers.</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
-          <Link to="/collection" className="px-7 py-3 rounded-sm bg-maroon hover:bg-maroon-dark text-white text-xs md:text-sm font-semibold tracking-widest uppercase transition-colors">
+          <Link to="/collection" className="px-7 py-3 rounded-sm bg-primary hover:bg-primary-dark text-white text-xs md:text-sm font-semibold tracking-widest uppercase transition-colors">
             View Collection
           </Link>
-          <a href={whatsappLink(DEALER_MESSAGE)} target="_blank" rel="noopener noreferrer" className="px-7 py-3 rounded-sm border border-maroon text-maroon hover:bg-maroon hover:text-white text-xs md:text-sm font-semibold tracking-widest uppercase transition-colors">
+          <a href={whatsappLink(DEALER_MESSAGE)} target="_blank" rel="noopener noreferrer" className="px-7 py-3 rounded-sm border border-primary text-primary hover:bg-primary hover:text-white text-xs md:text-sm font-semibold tracking-widest uppercase transition-colors">
             Become a Dealer
           </a>
         </div>
@@ -93,11 +93,11 @@ const Hero = ({ interval = 4000 }) => {
 
         {slides.length > 1 && (
           <>
-            <button type="button" onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow text-maroon text-xl" aria-label="Previous slide">‹</button>
-            <button type="button" onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow text-maroon text-xl" aria-label="Next slide">›</button>
+            <button type="button" onClick={prev} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow text-primary text-xl" aria-label="Previous slide">‹</button>
+            <button type="button" onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 shadow text-primary text-xl" aria-label="Next slide">›</button>
             <div className="absolute left-1/2 -translate-x-1/2 bottom-3 flex gap-2">
               {slides.map((_, i) => (
-                <button type="button" key={i} onClick={() => goTo(i)} className={`h-2 rounded-full transition-all ${i === index ? "w-6 bg-maroon" : "w-2 bg-maroon/40"}`} aria-label={`Go to slide ${i + 1}`} />
+                <button type="button" key={i} onClick={() => goTo(i)} className={`h-2 rounded-full transition-all ${i === index ? "w-6 bg-primary" : "w-2 bg-primary/40"}`} aria-label={`Go to slide ${i + 1}`} />
               ))}
             </div>
           </>

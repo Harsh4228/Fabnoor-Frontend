@@ -81,10 +81,13 @@ const CategoryShowcase = () => {
               type="button"
               key={cat.name}
               onClick={() => navigate(`/collection?category=${encodeURIComponent(cat.name)}`)}
-              className="group relative flex-none snap-start w-[44vw] sm:w-52 lg:w-64 aspect-[3/4] overflow-hidden rounded-t-full rounded-b-lg border border-gold/40 bg-ivory-dark"
+              className="group flex-none snap-start w-[44vw] sm:w-52 lg:w-64"
             >
-              <img src={optimized(cat.image, 600)} loading="lazy" alt="" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span className="absolute inset-x-0 bottom-0 pt-16 pb-3 px-2 bg-gradient-to-t from-maroon-dark/90 to-transparent text-white font-serif font-semibold text-lg md:text-2xl capitalize">
+              {/* whole photo, so the logo printed on it is never cut */}
+              <span className="block aspect-[3/4] overflow-hidden rounded-lg border border-gold/40 bg-ivory-dark group-hover:border-primary group-hover:shadow-lg transition">
+                <img src={optimized(cat.image, 600)} loading="lazy" alt="" className="w-full h-full object-contain" />
+              </span>
+              <span className="block mt-3 text-center text-primary-dark font-serif font-semibold text-lg md:text-2xl capitalize">
                 {cat.name}
               </span>
             </button>
@@ -103,10 +106,10 @@ const CategoryShowcase = () => {
                 onClick={() => navigate(`/collection?subCategory=${encodeURIComponent(fabric.name)}`)}
                 className="group flex flex-col items-center gap-3"
               >
-                <span className="block w-28 h-28 md:w-40 md:h-40 rounded-full overflow-hidden border-2 border-gold/60 p-1 bg-ivory">
-                  <img src={optimized(fabric.image, 400)} loading="lazy" alt="" className="w-full h-full rounded-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <span className="block w-28 h-28 md:w-40 md:h-40 rounded-lg overflow-hidden border-2 border-gold/60 bg-ivory">
+                  <img src={optimized(fabric.image, 400)} loading="lazy" alt="" className="w-full h-full object-contain" />
                 </span>
-                <span className="font-serif font-semibold text-lg md:text-xl text-maroon">{fabric.name}</span>
+                <span className="font-serif font-semibold text-lg md:text-xl text-primary">{fabric.name}</span>
               </button>
             ))}
           </div>

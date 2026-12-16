@@ -63,7 +63,7 @@ const BestSeller = () => {
         <div className="text-center mt-10 md:mt-12">
           <Link
             to="/collection"
-            className="inline-flex items-center gap-2 px-8 py-3 rounded-sm border border-maroon text-maroon hover:bg-maroon hover:text-white text-xs md:text-sm font-semibold tracking-widest uppercase transition-colors"
+            className="inline-flex items-center gap-2 px-8 py-3 rounded-sm border border-primary text-primary hover:bg-primary hover:text-white text-xs md:text-sm font-semibold tracking-widest uppercase transition-colors"
           >
             <span>View all collection</span>
             <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -266,7 +266,7 @@ const Product = () => {
                 placeholder={assets.placeholder_image}
               >
                 {discount > 0 && (
-                  <span className="absolute top-3 left-3 z-10 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-md pointer-events-none">
+                  <span className="absolute bottom-3 left-3 z-10 bg-gradient-to-r from-rose-500 to-pink-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-md pointer-events-none">
                     -{discount}% OFF
                   </span>
                 )}

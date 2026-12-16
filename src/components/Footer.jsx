@@ -31,7 +31,7 @@ const Footer = () => {
 
           {/* COMPANY */}
           <div>
-            <p className="font-serif font-semibold text-xl text-maroon mb-4 md:mb-5">Company</p>
+            <p className="font-serif font-semibold text-xl text-primary mb-4 md:mb-5">Company</p>
             <ul className="flex flex-col gap-2.5 text-gray-600">
               <li>
                 <Link to="/" className="hover:text-rose-500 transition-colors inline-flex items-center gap-2">
@@ -62,7 +62,7 @@ const Footer = () => {
 
           {/* SUPPORT */}
           <div>
-            <p className="font-serif font-semibold text-xl text-maroon mb-4 md:mb-5">Support</p>
+            <p className="font-serif font-semibold text-xl text-primary mb-4 md:mb-5">Support</p>
             <ul className="flex flex-col gap-2.5 text-gray-600">
               <li>
                 <Link to="/contact" className="hover:text-rose-500 transition-colors inline-flex items-center gap-2">
@@ -93,7 +93,7 @@ const Footer = () => {
 
           {/* CONTACT */}
           <div>
-            <p className="font-serif font-semibold text-xl text-maroon mb-4 md:mb-5">Get in Touch</p>
+            <p className="font-serif font-semibold text-xl text-primary mb-4 md:mb-5">Get in Touch</p>
             <ul className="flex flex-col gap-3 text-gray-600 text-sm">
               <li className="flex items-center gap-2">
                 <span className="text-rose-500">📞</span>

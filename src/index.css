@@ -15,7 +15,7 @@
 }
 
 body {
-  background-color: #FBF6EE;
+  background-color: #FFF8F9;
   color: #2B1B17;
 }
 
@@ -29,7 +29,7 @@ h2 {
   height: 10px;
   background:
     radial-gradient(circle at 5px 5px, #B8893B 2px, transparent 2.5px) 0 0 / 18px 10px,
-    radial-gradient(circle at 14px 5px, #6E1423 1.5px, transparent 2px) 0 0 / 18px 10px;
+    radial-gradient(circle at 14px 5px, #F80060 1.5px, transparent 2px) 0 0 / 18px 10px;
   opacity: 0.6;
 }
 
@@ -68,7 +68,7 @@ a {
 
 @media (max-width: 640px) {
   a.active {
-    background-color: #6E1423;
+    background-color: #D60052;
     color: white;
   }
 }

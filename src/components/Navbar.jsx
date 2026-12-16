@@ -29,7 +29,7 @@ function Navbar() {
   return (
     <header className="sticky top-0 z-50 bg-ivory shadow-sm">
       {!globalDiscount?.isActive && (
-        <p className="bg-maroon text-ivory text-center text-[11px] md:text-xs tracking-widest uppercase py-1.5 px-3">
+        <p className="bg-primary text-ivory text-center text-[11px] md:text-xs tracking-widest uppercase py-1.5 px-3">
           Wholesale only · Kurtis, suit sets &amp; dresses
         </p>
       )}

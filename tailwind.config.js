@@ -1,7 +1,8 @@
 /** @type {import('tailwindcss').Config} */
+// shades of the pink in the logo (#F80060)
 const brand = {
-  50: "#FDF2F6", 100: "#FBE3EC", 200: "#F6C3D6", 300: "#EE93B4", 400: "#E45A8C",
-  500: "#C81D5E", 600: "#AB154F", 700: "#8C1141", 800: "#6E1423", 900: "#4E0E19",
+  50: "#FFF1F6", 100: "#FFE0EC", 200: "#FFC2D9", 300: "#FF8FB9", 400: "#FB4D92",
+  500: "#F80060", 600: "#D60052", 700: "#AE0043", 800: "#870035", 900: "#5C0025",
 };
 
 export default {
@@ -11,8 +12,8 @@ export default {
       colors: {
         rose: brand,
         pink: brand,
-        maroon: { DEFAULT: "#6E1423", dark: "#4E0E19" },
-        ivory: { DEFAULT: "#FBF6EE", dark: "#F3EADC" },
+        primary: { DEFAULT: brand[600], dark: brand[700] },
+        ivory: { DEFAULT: "#FFF8F9", dark: "#FDEDF2" },
         gold: "#B8893B",
       },
       fontFamily: { serif: ['"Cormorant Garamond"', "Georgia", "serif"] },

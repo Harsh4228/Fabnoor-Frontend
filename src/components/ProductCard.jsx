@@ -76,7 +76,7 @@ const ProductCard = ({ item, variant, tag }) => {
                 <img
                     src={optimized(variantImage, 600)} loading="lazy"
                     alt={item.name}
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-contain"
                 />
                 
                 {/* Wishlist Button */}
@@ -103,7 +103,7 @@ const ProductCard = ({ item, variant, tag }) => {
                 )}
                 
                 {/* Badges – discount % only for logged-in users */}
-                <div className="absolute top-2 left-2 flex flex-col gap-1 z-20">
+                <div className="absolute bottom-2 left-2 flex flex-col gap-1 z-20">
                     {tag && (
                         <span className="bg-rose-500 text-white text-[9px] md:text-[10px] font-bold px-2 py-0.5 rounded shadow-sm uppercase tracking-wider w-fit">
                             {tag}
@@ -159,7 +159,7 @@ const ProductCard = ({ item, variant, tag }) => {
                 <div className="mt-auto flex flex-col gap-2">
                     <button
                         onClick={handleAddToCartClick}
-                        className="w-full bg-maroon hover:bg-maroon-dark text-white py-2.5 px-3 rounded-sm flex items-center justify-center gap-2 transition-all duration-300 shadow-sm"
+                        className="w-full bg-primary hover:bg-primary-dark text-white py-2.5 px-3 rounded-sm flex items-center justify-center gap-2 transition-all duration-300 shadow-sm"
                     >
                         <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />

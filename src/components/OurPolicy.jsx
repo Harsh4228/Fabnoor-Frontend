@@ -20,14 +20,14 @@ const Ourpolicy = () => (
     <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6">
       {points.map((point) => (
         <div key={point.title} className="text-center px-3 py-6 rounded-lg border border-gold/30 bg-white/60">
-          <div className="text-maroon flex justify-center mb-3">{icon(point.d)}</div>
-          <p className="font-serif font-semibold text-lg md:text-xl text-maroon">{point.title}</p>
+          <div className="text-primary flex justify-center mb-3">{icon(point.d)}</div>
+          <p className="font-serif font-semibold text-lg md:text-xl text-primary">{point.title}</p>
           <p className="mt-1 text-xs md:text-sm text-stone-600">{point.text}</p>
         </div>
       ))}
     </div>
     <p className="text-center mt-6 text-sm">
-      <Link to="/returns" className="underline underline-offset-4 text-stone-600 hover:text-maroon">Returns and exchange policy</Link>
+      <Link to="/returns" className="underline underline-offset-4 text-stone-600 hover:text-primary">Returns and exchange policy</Link>
     </p>
   </section>
 );
