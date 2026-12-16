@@ -92,6 +92,20 @@ const Product = () => {
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", String(productData.description || "").slice(0, 160));
+
+    // Product details for search engines. No price: it is only shown after login.
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: productData.name,
+      description: productData.description,
+      image: (productData.variants || []).flatMap((v) => v.images?.slice(0, 1) || []),
+      brand: { "@type": "Brand", name: "Fabnoor" },
+    });
+    document.head.appendChild(script);
+    return () => script.remove();
   }, [productData]);
 
   useEffect(() => {

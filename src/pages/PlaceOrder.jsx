@@ -8,7 +8,8 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 import Select from "react-select";
-import { Country, State } from "country-state-city";
+// Imported one by one so the (large) state list can load after the page does
+import Country from "country-state-city/lib/country";
 import { getPackPriceFromVariant } from "../utils/price";
 import { findVariant } from "../utils/variant";
 
@@ -162,13 +163,18 @@ const PlaceOrder = () => {
     return { label: found.name, value: found.isoCode };
   }, [formData.country]);
 
+  const [State, setStateList] = useState(null);
+  useEffect(() => {
+    import("country-state-city/lib/state").then((m) => setStateList(m.default));
+  }, []);
+
   const stateOptions = useMemo(() => {
-    if (!selectedCountryOption?.value) return [];
+    if (!State || !selectedCountryOption?.value) return [];
     return State.getStatesOfCountry(selectedCountryOption.value).map((s) => ({
       label: s.name,
       value: s.isoCode,
     }));
-  }, [selectedCountryOption]);
+  }, [State, selectedCountryOption]);
 
   // ================== BUILD ORDER ITEMS (FIXED FOR BOTH CART STRUCTURES) ==================
   const buildOrderItems = () => {

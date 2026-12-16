@@ -14,6 +14,11 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/product/:id",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|TelegramBot|Slackbot).*" }],
+      "destination": "https://fabnoor-backend.onrender.com/share/product/:id"
+    },
     { "source": "/sitemap.xml", "destination": "https://fabnoor-backend.onrender.com/sitemap.xml" },
     { "source": "/(.*)", "destination": "/" }
   ]
